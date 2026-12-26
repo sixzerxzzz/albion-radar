@@ -1,32 +1,16 @@
-
-name: Build Albion Radar
-
+name: Build Windows EXE
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-
-permissions:
-  contents: read
-
 jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install .NET
-        uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
-
-      - name: Build EXE
-        run: dotnet publish ./AlbionRadar.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
-
-      - name: Upload EXE
-        uses: actions/upload-artifact@v4
+          dotnet-version: 8.0.x
+      - run: dotnet publish AlbionNetworkMonitor.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+      - uses: actions/upload-artifact@v4
         with:
-          name: AlbionRadar-win-x64
-          path: publish/AlbionRadar.exe
-          if-no-files-found: error
+          name: AlbionNetworkMonitor-Windows-x64
+          path: publish/
