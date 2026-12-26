@@ -7,3 +7,4 @@
         <SolidColorBrush x:Key="AccentBrush" Color="#FF48A6FF"/>
     </Application.Resources>
 </Application>
+
