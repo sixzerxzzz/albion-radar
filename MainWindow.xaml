@@ -57,8 +57,9 @@
                     <Slider x:Name="OpacitySlider" Minimum="0.45" Maximum="1"
                             Value="0.93" Width="150" Margin="10,0,0,0"
                             ValueChanged="OpacitySlider_ValueChanged"/>
-                    <Button Content="Clear markers" Margin="Auto,0,0,0"
-                            Padding="9,4" Click="Clear_Click"/>
+                    <Button Content="Clear markers" Padding="9,4"
+                            HorizontalAlignment="Right" Margin="12,0,0,0"
+                            Click="Clear_Click"/>
                 </DockPanel>
                 <TextBlock Text="LMB: add marker   •   RMB: remove nearest   •   Drag title bar: move"
                            Foreground="#FFADB8C5" FontSize="10" Margin="0,8,0,0"/>
